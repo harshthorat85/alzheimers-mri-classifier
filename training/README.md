@@ -1,5 +1,7 @@
 # Training and evaluation code
 
+> **Superseded:** these per-step notebooks and the numbers below come from a single seed-42 run. The current results (five seeds) are reproduced by `../pipeline/project_start_to_finish.ipynb`.
+
 Everything needed to regenerate the paper's numbers, in run order. Colab
 notebooks assume a GPU runtime and the file names used in the code
 (`/content/...`); `01_extract.py` runs locally.

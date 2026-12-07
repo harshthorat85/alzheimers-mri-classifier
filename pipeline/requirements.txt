@@ -1,0 +1,10 @@
+numpy
+pandas
+openpyxl
+scikit-learn
+matplotlib
+torch
+torchvision
+nibabel        # only for re-extracting slices from raw OASIS discs
+scikit-image   # only for re-extracting slices from raw OASIS discs
+jupyter

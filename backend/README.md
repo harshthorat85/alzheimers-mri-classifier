@@ -17,7 +17,7 @@ This is a research prototype. It is not validated for clinical diagnosis or pati
 
 The original model scored 79% accuracy, but the cohort it was trained on had a flaw: OASIS-1 records no Clinical Dementia Rating (CDR) for 181 of its 416 participants — 201 sessions in all. Those participants are all under 60, and they were labeled cognitively normal. The healthy group was therefore about 30 years younger than the impaired groups, and the model partly learned age instead of disease.
 
-The corrected models are trained only on the 235 CDR-rated participants, whose group ages are much closer (mean 69, 76 and 78). The original model is kept so the two can be compared side by side.
+The corrected models are trained only on the 235 CDR-rated participants, whose group ages are closer (mean 69, 76 and 78) but not age-matched. The original model is kept so the two can be compared side by side.
 
 This work was accepted for presentation at ICAAD 2026.
 
@@ -25,7 +25,7 @@ This work was accepted for presentation at ICAAD 2026.
 
 | id | Task | Training data | Evaluation | Macro F1 | Macro AUC |
 |---|---|---|---|---|---|
-| `corrected` | CN / MCI / AD | 235 CDR-rated subjects (135 / 70 / 30) | 5-fold subject-level CV | 0.469 | 0.722 (95% CI 0.670–0.776) |
+| `corrected` | CN / MCI / AD | 235 CDR-rated subjects (135 / 70 / 30) | 5-fold subject-level CV | 0.439 | 0.693 (95% CI 0.641–0.744), mean of 5 seeds |
 | `binary` | CN / impaired (CDR ≥ 0.5) | Same 235 subjects (135 / 100) | 5-fold subject-level CV | 0.658 | 0.733 |
 | `original` | CN / MCI / AD | Included the 201 unrated sessions (181 young participants) as CN | Single 66-scan test split | 0.638 | 0.811 |
 
@@ -37,10 +37,10 @@ MCI is a proxy label (CDR 0.5), not a clinical diagnosis. AD is mostly CDR 1 (mi
 
 | Cohort | Age-only model AUC | MRI model AUC | MRI minus age (95% CI) |
 |---|---|---|---|
-| Confounded (436 sessions) | 0.826 | 0.860 | +0.034 (+0.004 to +0.065) |
-| Corrected (235 subjects) | 0.628 | 0.722 | +0.095 (+0.037 to +0.153) |
+| Confounded (436 sessions) | 0.826 | 0.847 | +0.021 (−0.009 to +0.051) |
+| Corrected (235 subjects) | 0.628 | 0.693 | +0.065 (+0.012 to +0.121) |
 
-On the confounded cohort, logistic regression on age alone reaches an AUC of 0.826 against the MRI model’s 0.860, so imaging adds only 0.034. Scored on the CDR-rated participants only, the same cohort-A predictions fall from 0.860 to 0.713. On the corrected cohort, imaging adds nearly three times as much over age. Both rows use the same preprocessing and 5-fold cross-validation; intervals are from 2,000 bootstrap resamples.
+On the confounded cohort, logistic regression on age alone reaches an AUC of 0.826 against the MRI model’s 0.847, so imaging adds only 0.021, an amount whose interval includes zero. Scored on the CDR-rated participants only, the same cohort-A predictions fall from 0.847 to 0.693. On the corrected cohort, imaging adds about three times as much over age. Both rows use the same preprocessing and 5-fold cross-validation; intervals are from 2,000 bootstrap resamples.
 
 ## Expected input
 
@@ -73,7 +73,7 @@ Example response:
 ```json
 {
   "model": "corrected",
-  "model_name": "Corrected model (age-matched cohort)",
+  "model_name": "Corrected model (CDR-rated cohort)",
   "prediction": "Cognitively Normal (CN)",
   "confidence_scores": {
     "Cognitively Normal (CN)": 0.61,

@@ -4,14 +4,18 @@ Code, model weights and out-of-fold predictions for *Misleading Accuracies: Age
 Confounding and Cohort-Size Limits in MRI-Based Alzheimer's Classification*
 (ICAAD 2026).
 
+> **Updated December 2026.** Headline numbers are now means over five random seeds (see `pipeline/`). Earlier versions of this repository reported a single seed-42 run (cohort-B AUC 0.722), which turned out to be above all five seeds.
+
 OASIS-1 has no Clinical Dementia Rating for 181 of its 416 participants (201
 of 436 sessions). Labeling them cognitively normal makes the healthy class
 decades younger than the impaired classes, so a model can score well by
 learning age. In a reconstruction of that labeling (cohort A), a ResNet-18
-reaches 75.7% accuracy, below the 77.1% majority-class rate, and a logistic
+reaches 74.8–77.3% accuracy, at or below the 77.1% majority-class rate, and a logistic
 regression on age alone reaches macro AUC 0.826 against the imaging model's
-0.860. On the 235 rated participants (cohort B) the imaging model reaches
-0.722 against 0.628 for age: real signal, but about a tenth of an AUC.
+0.847 (difference +0.021, 95% CI −0.009 to +0.051). On the 235 rated participants
+(cohort B) the imaging model reaches 0.693 against 0.628 for age (+0.065,
+95% CI +0.012 to +0.121): real signal, but modest. Among participants aged 60
+and over, age alone falls to 0.519 while the imaging model keeps 0.623.
 
 **Demo:** https://alzheimers-mri-classifier.netlify.app
 **Model weights and demo backend:** https://huggingface.co/spaces/harshthorat85/alzheimers-mri-classifier
@@ -20,9 +24,10 @@ regression on age alone reaches macro AUC 0.826 against the imaging model's
 
 | Folder | Contents |
 |---|---|
+| `pipeline/` | **One notebook that reproduces every current number**: extraction, all 36 cross-validated runs (5 seeds), analysis, figures. Start here. |
 | `backend/` | FastAPI inference server; its README documents the models, expected input and API |
 | `frontend/` | Static demo page |
-| `training/` | Data extraction, cross-validation, ablations and the original model, in run order |
+| `training/` | Earlier per-step notebooks and the original model (superseded by `pipeline/`) |
 | `oof/` | Out-of-fold predictions behind every reported number |
 
 The weights (about 45 MB each) are in the Hugging Face Space, not in this

@@ -40,7 +40,7 @@ BINARY_CLASS_NAMES = [
 # in the `model` form field. Weight paths can be overridden with env vars.
 MODEL_CONFIGS = {
     "corrected": {
-        "name": "Corrected model (age-matched cohort)",
+        "name": "Corrected model (CDR-rated cohort)",
         "path": os.environ.get("CORRECTED_MODEL_PATH", "alz_resnet18_3class_v3.pt"),
         "class_names": CLASS_NAMES,
         "confidence_threshold": 0.50,
