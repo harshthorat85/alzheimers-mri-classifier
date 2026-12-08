@@ -4,6 +4,10 @@ Code, model weights and out-of-fold predictions for *Misleading Accuracies: Age
 Confounding and Cohort-Size Limits in MRI-Based Alzheimer's Classification*
 (ICAAD 2026).
 
+> **Reading the ICAAD 2026 paper?** The version that goes with it is tagged
+> [`icaad-2026`](https://github.com/harshthorat85/alzheimers-mri-classifier/tree/icaad-2026).
+> Its tag message lists the few numbers that differ slightly from the published paper.
+
 > **Updated December 2026.** Headline numbers are now means over five random seeds (see `pipeline/`). Earlier versions of this repository reported a single seed-42 run (cohort-B AUC 0.722), which turned out to be above all five seeds.
 
 OASIS-1 has no Clinical Dementia Rating for 181 of its 416 participants (201
